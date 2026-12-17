@@ -1,34 +1,34 @@
-#include <iostream>
 #include <cstddef>
-#include <cassert>
+#include <exception>
+#include <iostream>
 #include "paint.hpp"
-int main() {
-  int ret = 0;
-  using sudakov::IDraw;
-  using sudakov::Pt;
-  using sudakov::p_t;
-  using sudakov::frame_t;
-  constexpr size_t SIZE = 3;
-  IDraw* shps[SIZE] = {};
-  p_t* dots[1] = {};
+
+int main()
+{
+  constexpr size_t count = 3;
+  sudakov::IDraw* shapes[count] = {};
+  sudakov::p_t* dots = nullptr;
   char* cnv = nullptr;
+  int ret = 0;
+
   try {
-    shps[0] = new Pt(p_t{1, 2});
-    shps[1] = new Pt(p_t{6, 7});
-    shps[2] = new Pt(p_t{-2, -4});
-    size_t sz = 0;
-    points(shps, SIZE, dots, sz);
-    assert(sz == 3 && "bad points extraction");
-    assert((dots[0][0] == p_t{1, 2}) && "bad point inside");
-    frame_t fr = frame(dots[0], sz);
-    cnv = canvas(fr);
-    draw(fr, cnv, dots[0], sz);
-    out(std::cout, fr, cnv);
-  } catch (...) {
+    shapes[0] = new sudakov::Rect({-6, -2}, {2, 2});
+    shapes[1] = new sudakov::Rect({-2, -4}, {6, 0});
+    shapes[2] = new sudakov::Pt({0, -1});
+
+    size_t size = 0;
+    sudakov::points(shapes, count, &dots, size);
+    const sudakov::frame_t fr = sudakov::frame(dots, size);
+    cnv = sudakov::canvas(fr);
+    sudakov::draw(fr, cnv, dots, size);
+    sudakov::out(std::cout, fr, cnv);
+  } catch (const std::exception& error) {
+    std::cerr << error.what() << '\n';
     ret = 1;
   }
-  delete [] dots[0];
-  clear(shps, SIZE);
-  delete [] cnv;
+
+  delete[] cnv;
+  delete[] dots;
+  sudakov::clear(shapes, count);
   return ret;
 }
