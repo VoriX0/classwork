@@ -57,6 +57,11 @@ void sudakov::draw(frame_t fr, char* cnv,
     size_t dx = x - fr.aa.x;
     assert(y <= fr.bb.y && "fr.bb.y is maxy");
     size_t dy = fr.bb.y - y;
-    cnv[dy * c + dx] = '*';
+    char& cell = cnv[dy * c + dx];
+    if (cell == '.') {
+      cell = '*';
+    } else {
+      cell = '#';
+    }
   }
 }
