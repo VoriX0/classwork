@@ -4,4 +4,5 @@
 #include "pod_frame.hpp"
 #include "idraw.hpp"
 #include "idraw_pt.hpp"
+#include "idraw_rect.hpp"
 #endif
